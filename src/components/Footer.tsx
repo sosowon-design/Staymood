@@ -42,21 +42,22 @@ export default function Footer() {
               <span className="text-lg tracking-[0.2em] font-medium text-white uppercase font-serif">Staymood</span>
             </div>
 
-            {/* Tablet version: line break after 매력을, rest merged */}
+            {/* Tablet version: line breaks after 매력을 and 디자인과 */}
             <p className="hidden md:max-lg:block text-[12.5px] text-white/80 font-normal max-w-lg leading-relaxed text-left break-keep">
-              <span>스테이무드는 브랜딩을 통한 맞춤 제작으로 숙소의 고유한 매력을 </span>
-              <span className="block">웹사이트에 온전히 담아냅니다. 감각적인 디자인과 직관적인 구조로 방문객의 마음을 사로잡아 예약률을 높여보세요.</span>
+              <span>스테이무드는 1:1 맞춤 설계로 숙소의 고유한 매력을 </span>
+              <span className="block">웹사이트에 온전히 담아냅니다. 감각적인 디자인과 </span>
+              <span className="block">직관적인 구조로 방문객의 마음을 사로잡아 예약률을 높여보세요.</span>
             </p>
 
             {/* Desktop version (lg:) */}
             <p className="hidden lg:block text-[13px] text-white/80 font-normal lg:max-w-none leading-relaxed text-left break-keep">
-              <span className="lg:block lg:whitespace-nowrap">스테이무드는 브랜딩을 통한 맞춤 제작으로 숙소의 고유한 매력을 웹사이트에 온전히 담아냅니다.</span>
+              <span className="lg:block lg:whitespace-nowrap">스테이무드는 1:1 맞춤 설계로 숙소의 고유한 매력을 웹사이트에 온전히 담아냅니다.</span>
               <span className="lg:block lg:whitespace-nowrap">감각적인 디자인과 직관적인 구조로 방문객의 마음을 사로잡아 예약률을 높여보세요.</span>
             </p>
           </div>
 
-          {/* Contact Info - Centered on mobile, right-aligned on md+ matching footer edges */}
-          <div className="md:col-span-5 space-y-2.5 flex flex-col items-center md:items-end text-center md:text-left">
+          {/* Contact Info - Centered on mobile, right-aligned on tablet (text left-aligned), left-aligned on PC */}
+          <div className="md:col-span-5 space-y-2.5 flex flex-col items-center md:max-lg:items-end lg:items-start text-center md:text-left">
             <div className="w-full md:w-fit flex flex-col items-center md:items-start">
               <h4 className="hidden md:block text-[13px] text-white/80 font-semibold uppercase tracking-wider mb-2 font-sans text-center md:text-left">
                 Contact

@@ -90,12 +90,12 @@ export default function Hero() {
               className="max-w-xl text-[14px] md:text-[15.5px] text-white/95 font-sans font-normal leading-relaxed mb-9 sm:mb-7 md:max-lg:mb-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] text-center sm:text-left md:max-lg:text-center lg:text-left mx-auto sm:mx-0 md:max-lg:mx-auto lg:mx-0 break-keep"
             >
               <span className="hidden sm:inline">
-                <span>월 3팀 한정 맞춤 코딩 디렉팅으로 공간의 고유한 무드를 담아내고,</span>
+                <span>숙소 본연의 결을 읽어내는 1:1 맞춤 설계로 공간의 고유한 무드를 담아내고,</span>
                 <br />
                 <span>실제 예약 전환으로 이어지는 하이엔드 웹사이트를 완성합니다.</span>
               </span>
               <span className="sm:hidden">
-                월 3팀 한정 맞춤 코딩 디렉팅으로 공간의 고유한 무드를 담아내고, 실제 예약 전환으로 이어지는 하이엔드 웹사이트를 완성합니다.
+                숙소 본연의 결을 읽어내는 1:1 맞춤 설계로 공간의 고유한 무드를 담아내고, 실제 예약 전환으로 이어지는 하이엔드 웹사이트를 완성합니다.
               </span>
             </motion.p>
 

@@ -17,14 +17,14 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
       "선택하신 플랜과 페이지 구성에 따라 평균 2주~3주 정도 소요됩니다. 자료 전달 및 피드백 일정에 따라 기간이 일부 조정될 수 있으며, 상담 시 오픈 희망 일정에 맞춰 구체적인 스케줄을 안내해 드립니다."
   },
   {
-    question: "템플릿이 아닌 100% 맞춤 코딩으로 제작하면 어떤 점이 좋은가요?",
+    question: "템플릿을 쓰지 않고 1:1 맞춤 설계로 제작하면 어떤 점이 다른가요?",
     answer: (
       <>
         <span>
           기성 템플릿의 획일적인 구조나 디자인 제약 없이, 우리 숙소만의 특별한 분위기와 공간 강점을 온전히 살린 독보적인 웹사이트를 구현할 수 있습니다.{" "}
         </span>
         <span className="block mt-4 sm:mt-0 sm:inline">
-          또한 불필요한 코드가 없어 로딩 속도가 빠르고 안정적이며, PC·태블릿·모바일 반응형 최적화와 검색엔진 최적화(SEO)까지 정교하게 설계되어 실제 예약 전환율을 높이는 데 유리합니다.
+          또한 방문객이 스마트폰으로 접속했을 때도 매끄럽게 공간을 둘러보고 바로 예약까지 이어지도록 구성하기 때문에, 단순히 예쁜 화면을 넘어 실제 예약률을 높이는 데 결정적인 차이를 만듭니다.
         </span>
       </>
     )
@@ -32,7 +32,7 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
   {
     question: "네이버 예약, 에어비앤비 등 외부 예약 시스템 연동이 가능한가요?",
     answer:
-      "네, 가능합니다. 기존에 운영 중이신 네이버 예약, 에어비앤비 등 외부 예약 페이지로 자연스럽게 연결해 드립니다."
+      "네 가능합니다. 기존에 운영 중이신 네이버 예약, 에어비앤비 등 외부 예약 페이지로 자연스럽게 연결해 드립니다."
   },
   {
     question: "아직 숙소 사진이나 문구가 모두 준비되지 않았는데 신청해도 될까요?",
@@ -41,8 +41,25 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
   },
   {
     question: "홈페이지 오픈 후 월 관리비(유지보수)에는 어떤 서비스가 포함되나요?",
-    answer:
-      "스테이무드는 오픈 후에도 숙소 홈페이지가 늘 최상의 상태로 운영될 수 있도록 플랜별 전담 유지보수 서비스를 기본으로 운영하고 있습니다.\n\n• STANDARD (월 50,000원): 서버·보안 관리, 단순 텍스트·이미지 수정 수시 지원\n• DELUXE (월 100,000원): STANDARD 기본 혜택 + 시즌 팝업·공지 배너 제작 (월 1건)\n• PREMIUM (월 150,000원): STANDARD 기본 혜택 + 시즌 팝업·이벤트 섹션 제작 (월 2건)\n\n별도의 관리 인력 없이도 코딩이나 디자인 수정 요청을 바로 처리해 드리므로 대표님께서 숙소 운영에만 집중하실 수 있습니다."
+    answer: (
+      <>
+        <span className="block">
+          스테이무드는 오픈 후에도 숙소 홈페이지가 늘 최상의 상태로 운영될 수 있도록 플랜별 전담 유지보수 서비스를 기본으로 운영하고 있습니다.
+        </span>
+        <span className="block mt-4">
+          • STANDARD (월 50,000원): 서버·보안 관리, 단순 텍스트·이미지 수정 수시 지원
+        </span>
+        <span className="block mt-4 sm:mt-0">
+          • DELUXE (월 100,000원): STANDARD 기본 혜택 + 시즌 팝업·공지 배너 제작 (월 1건)
+        </span>
+        <span className="block mt-4 sm:mt-0">
+          • PREMIUM (월 150,000원): STANDARD 기본 혜택 + 시즌 팝업·이벤트 섹션 제작 (월 2건)
+        </span>
+        <span className="block mt-4">
+          별도의 관리 인력 없이도 디자인 및 세부 수정 요청을 신속하게 반영해 드리므로 대표님께서 숙소 운영에만 온전히 집중하실 수 있습니다.
+        </span>
+      </>
+    )
   },
   {
     question: "상담 신청 후 제작 진행 절차와 결제는 어떻게 이루어지나요?",
@@ -327,7 +344,8 @@ ${trimmedRequest || "미입력"}
             transition={{ delay: 0.15, duration: 0.7 }}
             className="text-[14px] sm:text-[15px] text-gray-600 font-sans max-w-2xl mx-auto leading-relaxed pt-1 break-keep"
           >
-            스테이무드는 한 숙소만을 위한 맞춤 코딩과 깊이 있는 브랜드 디렉팅을 위해 월 3팀 한정으로 진행합니다.
+            <span>스테이무드는 한 숙소만을 위한 1:1 전담 설계로 </span>
+            <span className="block sm:inline">공간 고유의 분위기를 깊이 있게 담아냅니다.</span>
           </motion.p>
         </div>
 

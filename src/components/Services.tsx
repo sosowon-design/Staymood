@@ -191,18 +191,19 @@ export default function Services() {
               <h4 className="text-[17px] sm:text-[15px] font-semibold text-[#2C2824] text-center sm:text-left">
                 월 관리비(유지보수) 안내
               </h4>
-              {/* Tablet & PC Desktop version (md:): Merged on tablet, line break before 전담 월 관리비 on PC */}
+              {/* Tablet & PC Desktop version (md:): Merged on tablet, line break before 전담 관리 플랜 on PC */}
               <div className="hidden md:block text-[13px] text-gray-600 leading-relaxed font-normal mt-2 text-left">
                 <p>
-                  <span>스테이무드는 숙소 브랜딩을 반영한 100% 맞춤 코딩으로 감도 높은 웹사이트를 구현합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 </span>
-                  <span className="lg:block">전담 월 관리비 플랜을 통해 호스팅·보안(SSL) 유지와 콘텐츠 수정을 안전하게 케어해 드립니다.</span>
+                  <span>스테이무드는 공간 고유의 분위기를 반영한 맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 </span>
+                  <span className="lg:block">전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
                 </p>
               </div>
 
               {/* Mobile version: merged into a single paragraph with extra top and bottom spacing */}
               <div className="block md:hidden text-[13px] text-gray-600 leading-relaxed font-normal mt-3 pb-2 text-center sm:text-left">
                 <p>
-                  스테이무드는 100% 맞춤 코딩으로 감도 높은 웹사이트를 구현합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 집중하실 수 있도록 전담 월 관리 플랜을 통해 호스팅·보안(SSL) 유지와 콘텐츠 수정을 안전하게 케어해 드립니다.
+                  <span>스테이무드는 공간 고유의 분위기를 반영한 </span>
+                  <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
                 </p>
               </div>
             </div>
