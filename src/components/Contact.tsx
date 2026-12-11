@@ -44,7 +44,7 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         <span className="block">
-          스테이무드는 오픈 후에도 숙소 홈페이지가 늘 최상의 상태로 운영될 수 있도록 플랜별 전담 유지보수 서비스를 기본으로 운영하고 있습니다.
+          스테이무드는 오픈 후에도 숙소 홈페이지가 늘 최상의 상태를 유지할 수 있도록 플랜별 전담 유지보수 서비스를 기본으로 제공합니다.
         </span>
         <span className="block mt-4">
           • STANDARD (월 50,000원): 서버·보안 관리, 단순 텍스트·이미지 수정 수시 지원
@@ -68,11 +68,11 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
         <span className="block">
           • 제작 절차: 무료 진단 및 상담 접수 → 맞춤 견적 안내 → 계약 및 선금 결제 → 디자인 시안 제작 및 피드백 → 최종 검수·잔금 결제 → 도메인 연결·사이트 오픈 순으로 진행됩니다.
         </span>
-        <span className="block mt-4 sm:mt-0">
-          • 제작 대금: 선금 50%, 잔금 50%로 나누어 납부해 주시면 됩니다.
+        <span className="block mt-4">
+          • 결제 수단: 계좌이체 방식이며, 세금계산서 및 현금영수증(사업자 지출증빙용·개인 소득공제용) 발행이 가능합니다.
         </span>
-        <span className="block mt-4 sm:mt-0">
-          • 결제 수단: 계좌이체 방식이며, 현금영수증(사업자 지출증빙용·개인 소득공제용) 발행이 가능합니다.
+        <span className="block mt-4">
+          • 제작 대금: 선금 50%, 잔금 50%로 나누어 납부해 주시면 됩니다.
         </span>
       </>
     )
@@ -91,6 +91,7 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
   const [clientName, setClientName] = useState("");
   const [stayName, setStayName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [email, setEmail] = useState("");
   const [stayStatus, setStayStatus] = useState("현재 운영 중");
   const [roomCount, setRoomCount] = useState("1개");
   const [customRoomCount, setCustomRoomCount] = useState("");
@@ -108,11 +109,12 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
   const nameInputRef = useRef<HTMLInputElement>(null);
   const stayNameInputRef = useRef<HTMLInputElement>(null);
   const phoneInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
   const philosophyRef = useRef<HTMLTextAreaElement>(null);
   const privacyCheckboxRef = useRef<HTMLInputElement>(null);
 
   // Active field alert state
-  const [activeAlertField, setActiveAlertField] = useState<"clientName" | "stayName" | "phoneNumber" | "philosophy" | "privacy" | null>(null);
+  const [activeAlertField, setActiveAlertField] = useState<"clientName" | "stayName" | "phoneNumber" | "email" | "philosophy" | "privacy" | null>(null);
   const [fieldAlertMessage, setFieldAlertMessage] = useState("");
 
   // Auto-dismiss alert popup after 4 seconds
@@ -151,6 +153,13 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
       phoneInputRef.current?.focus();
       return;
     }
+    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setActiveAlertField("email");
+      setFieldAlertMessage("올바른 이메일 형식을 입력해 주세요.");
+      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      emailInputRef.current?.focus();
+      return;
+    }
     if (!agreedPrivacy) {
       setActiveAlertField("privacy");
       setFieldAlertMessage("개인정보 수집 및 이용 동의에 체크해 주세요.");
@@ -171,6 +180,7 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
     const trimmedName = clientName.trim();
     const trimmedStayName = stayName.trim();
     const trimmedPhone = phoneNumber.trim();
+    const trimmedEmail = email.trim();
     const trimmedChannel = referenceInfo.trim();
     const trimmedRequest = philosophy.trim();
 
@@ -196,6 +206,7 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
 • 성함: ${trimmedName || "-"}
 • 숙소명: ${trimmedStayName || "미입력"}
 • 연락처: ${trimmedPhone || "-"}
+• 이메일: ${trimmedEmail || "미입력"}
 • 숙소 운영 상태: ${stayStatus}
 • 객실 수: ${finalRoomCount}
 • 숙소 유형: ${finalSpaceType}
@@ -216,6 +227,7 @@ ${trimmedRequest || "미입력"}
     formData.append("name", trimmedName);
     formData.append("stay_name", trimmedStayName || "미입력");
     formData.append("phone", trimmedPhone);
+    formData.append("email", trimmedEmail || "미입력");
     formData.append("stay_status", stayStatus);
     formData.append("room_count", finalRoomCount);
     formData.append("stay_type", finalSpaceType);
@@ -262,6 +274,7 @@ ${trimmedRequest || "미입력"}
           clientName: trimmedName,
           stayName: trimmedStayName,
           phoneNumber: trimmedPhone,
+          email: trimmedEmail,
           stayStatus,
           roomCount: finalRoomCount,
           spaceType: finalSpaceType,
@@ -281,6 +294,7 @@ ${trimmedRequest || "미입력"}
       setClientName("");
       setStayName("");
       setPhoneNumber("");
+      setEmail("");
       setStayStatus("현재 운영 중");
       setRoomCount("1개");
       setCustomRoomCount("");
@@ -450,7 +464,42 @@ ${trimmedRequest || "미입력"}
                         </AnimatePresence>
                       </div>
                     </div>
-                    <div className="md:col-span-2">
+                    <div>
+                      <label className="block text-[12px] sm:text-[13px] text-ink font-medium mb-2">
+                        이메일 (선택)
+                      </label>
+                      <div className="relative">
+                        <input 
+                          ref={emailInputRef}
+                          type="email" 
+                          value={email}
+                          onChange={(e) => {
+                            setEmail(e.target.value);
+                            if (activeAlertField === "email") setActiveAlertField(null);
+                          }}
+                          onFocus={() => {
+                            if (activeAlertField === "email") setActiveAlertField(null);
+                          }}
+                          placeholder="예: stay@example.com (세금계산서 발행 시 필요)" 
+                          className="w-full rounded-xl px-4 py-2.5 text-ink text-[12px] sm:text-[13px] outline-none font-normal shadow-2xs transition-all duration-200 bg-[#FAF8F5] border border-accent/20 hover:border-accent hover:bg-[#F3EFE9] focus:bg-white focus:ring-1 focus:ring-accent" 
+                        />
+                        <AnimatePresence>
+                          {activeAlertField === "email" && (
+                            <motion.div
+                              initial={{ opacity: 0, y: 6, scale: 0.95 }}
+                              animate={{ opacity: 1, y: 0, scale: 1 }}
+                              exit={{ opacity: 0, y: 6, scale: 0.95 }}
+                              className="absolute -top-10 left-2 z-30 bg-[#2C2824] text-white text-[12px] font-sans font-medium px-3.5 py-1.5 rounded-lg shadow-xl flex items-center gap-1.5 border border-white/10"
+                            >
+                              <Sparkles size={12} className="text-accent stroke-[2.5]" />
+                              <span>{fieldAlertMessage}</span>
+                              <div className="absolute -bottom-1.5 left-4 w-3 h-3 bg-[#2C2824] rotate-45 border-r border-b border-white/10" />
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+                    <div>
                       <label className="block text-[12px] sm:text-[13px] text-ink font-medium mb-2">숙소명 (선택)</label>
                       <div className="relative">
                         <input 
@@ -1091,7 +1140,7 @@ ${trimmedRequest || "미입력"}
                   <h4 className="font-semibold text-ink mb-1">1. 수집하는 개인정보 항목</h4>
                   <div className="space-y-1">
                     <p>필수 항목: 성함, 연락처, 숙소 운영 상태, 숙소 유형, 희망 플랜, 희망 오픈 일정</p>
-                    <p>선택 항목: 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
+                    <p>선택 항목: 이메일, 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
                   </div>
                 </div>
                 <div>

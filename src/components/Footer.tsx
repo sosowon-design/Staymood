@@ -209,7 +209,7 @@ export default function Footer() {
                       <h4 className="font-semibold text-ink text-[13px] mb-1">2. 수집하는 개인정보의 항목</h4>
                       <p>
                         - 필수 항목: 성함, 연락처<br />
-                        - 선택 항목: 숙소명, SNS 계정 또는 참고 링크, 공간 소개 및 상세 요청사항
+                        - 선택 항목: 이메일, 숙소명, SNS 계정 또는 참고 링크, 공간 소개 및 상세 요청사항
                       </p>
                     </div>
 

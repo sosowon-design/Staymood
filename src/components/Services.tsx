@@ -36,7 +36,7 @@ const prices = [
       "맞춤형 인터랙션 및 스크롤 애니메이션",
       "PC · 태블릿 · 모바일 반응형",
       "검색엔진 최적화(SEO)",
-      "월 관리비(₩100,000): 서버·보안 관리, 단순 수정 수시 지원, 시즌 팝업·공지 배너 제작 (월 1건)"
+      "월 관리비(₩100,000): 서버·보안 관리, 단순 텍스트·이미지 수정 수시 지원, 시즌 팝업·공지 배너 제작 (월 1건)"
     ],
     badge: "가장 인기"
   },
@@ -55,7 +55,7 @@ const prices = [
       "객실 및 부대시설 상세 콘텐츠 구성",
       "PC · 태블릿 · 모바일 반응형",
       "검색엔진 최적화(SEO)",
-      "월 관리비(₩150,000): 서버·보안 관리, 단순 수정 수시 지원, 시즌 팝업·이벤트 섹션 제작 (월 2건)"
+      "월 관리비(₩150,000): 서버·보안 관리, 단순 텍스트·이미지 수정 수시 지원, 시즌 팝업·이벤트 섹션 제작 (월 2건)"
     ],
     badge: "프리미엄"
   }
@@ -129,7 +129,7 @@ export default function Services() {
                 )}
 
                 <div>
-                  <div className="flex justify-between items-center mb-2">
+                  <div className="flex justify-between items-center mb-4">
                     <h3 className="tracking-tight uppercase">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 sm:px-3.5 sm:py-1 rounded-md bg-[#FAF8F5] border border-accent/35 text-accent font-mono text-[14.5px] sm:text-[15.5px] font-semibold tracking-wider shadow-2xs">
                         {plan.iconType === "sparkle" && <Sparkles size={13} className="text-accent flex-shrink-0" />}
@@ -181,33 +181,39 @@ export default function Services() {
           })}
         </div>
 
-        {/* Monthly Management Fee & Custom Code Notice Box */}
-        <div className="p-6 md:p-7 rounded-2xl bg-white border border-accent/20 shadow-xs flex flex-col md:flex-row items-center text-center md:items-center md:text-left justify-between gap-5">
-          <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3.5 w-full">
-            <div className="w-9 h-9 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent flex-shrink-0 mt-0.5 shadow-2xs mx-auto sm:mx-0">
-              <Sparkles size={16} />
-            </div>
-            <div className="space-y-1 w-full text-center sm:text-left">
-              <h4 className="text-[17px] sm:text-[15px] font-semibold text-[#2C2824] text-center sm:text-left">
-                월 관리비(유지보수) 안내
-              </h4>
-              {/* Tablet & PC Desktop version (md:): Merged on tablet, line break before 전담 관리 플랜 on PC */}
-              <div className="hidden md:block text-[13px] text-gray-600 leading-relaxed font-normal mt-2 text-left">
-                <p>
-                  <span>스테이무드는 공간 고유의 분위기를 반영한 맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 </span>
-                  <span className="lg:block">전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
-                </p>
+        {/* Monthly Management Fee & Custom Code Notice Box + VAT Notice */}
+        <div className="space-y-4">
+          <div className="p-6 md:p-7 rounded-2xl bg-white border border-accent/20 shadow-xs flex flex-col md:flex-row items-center text-center md:items-center md:text-left justify-between gap-5">
+            <div className="flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-3.5 w-full">
+              <div className="w-9 h-9 rounded-xl bg-accent/10 border border-accent/20 flex items-center justify-center text-accent flex-shrink-0 mt-0.5 shadow-2xs mx-auto sm:mx-0">
+                <Sparkles size={16} />
               </div>
+              <div className="space-y-1 w-full text-center sm:text-left">
+                <h4 className="text-[17px] sm:text-[15px] font-semibold text-[#2C2824] text-center sm:text-left">
+                  월 관리비(유지보수) 안내
+                </h4>
+                {/* Tablet & PC Desktop version (md:): Merged on tablet, line break before 전담 관리 플랜 on PC */}
+                <div className="hidden md:block text-[13px] text-gray-600 leading-relaxed font-normal mt-2 text-left">
+                  <p>
+                    <span>스테이무드는 공간 고유의 분위기를 반영한 맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 </span>
+                    <span className="lg:block">전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
+                  </p>
+                </div>
 
-              {/* Mobile version: merged into a single paragraph with extra top and bottom spacing */}
-              <div className="block md:hidden text-[13px] text-gray-600 leading-relaxed font-normal mt-3 pb-2 text-center sm:text-left">
-                <p>
-                  <span>스테이무드는 공간 고유의 분위기를 반영한 </span>
-                  <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
-                </p>
+                {/* Mobile version: merged into a single paragraph with extra top and bottom spacing */}
+                <div className="block md:hidden text-[13px] text-gray-600 leading-relaxed font-normal mt-3 pb-2 text-center sm:text-left">
+                  <p>
+                    <span>스테이무드는 공간 고유의 분위기를 반영한 </span>
+                    <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
+                  </p>
+                </div>
               </div>
             </div>
           </div>
+
+          <p className="text-[12px] sm:text-[12.5px] text-gray-500 font-normal text-center lg:text-right break-keep pt-1">
+            ※ 모든 제작 비용 및 월 관리비는 <span className="font-medium text-gray-700">부가세 별도(VAT 별도)</span> 기준이며, 세금계산서 및 현금영수증 발행이 가능합니다.
+          </p>
         </div>
 
       </div>

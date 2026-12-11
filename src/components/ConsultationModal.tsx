@@ -92,7 +92,7 @@ export default function ConsultationModal({
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="font-medium text-ink block truncate group-hover:text-accent transition-colors">
-                    카카오톡: @스테이무드
+                    카카오톡 채널: @스테이무드
                   </span>
                 </div>
               </div>
