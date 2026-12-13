@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Mail, Instagram, Send, ShieldCheck, Sparkles, MessageCircle, ArrowRight, Clock, FileText, Check, ExternalLink, X, ChevronDown } from "lucide-react";
+import { Mail, Instagram, Send, ShieldCheck, Sparkles, MessageCircle, ArrowRight, Clock, FileText, Check, ExternalLink, X, ChevronDown, AlertCircle } from "lucide-react";
 
 const stayBusinessTypes = [
   "독채 펜션",
@@ -153,13 +153,6 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
       phoneInputRef.current?.focus();
       return;
     }
-    if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
-      setActiveAlertField("email");
-      setFieldAlertMessage("올바른 이메일 형식을 입력해 주세요.");
-      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      emailInputRef.current?.focus();
-      return;
-    }
     if (!agreedPrivacy) {
       setActiveAlertField("privacy");
       setFieldAlertMessage("개인정보 수집 및 이용 동의에 체크해 주세요.");
@@ -222,12 +215,12 @@ ${trimmedRequest || "미입력"}
     const formData = new FormData();
     formData.append("access_key", "fe7b2f8a-d54a-4285-b96e-21f26b224071");
     formData.append("subject", emailSubject);
-    formData.append("from_name", trimmedStayName ? `${trimmedName} (${trimmedStayName})` : trimmedName);
+    formData.append("from_name", "스테이무드 상담 신청");
     formData.append("submitted_at", formattedTimestamp);
     formData.append("name", trimmedName);
     formData.append("stay_name", trimmedStayName || "미입력");
     formData.append("phone", trimmedPhone);
-    formData.append("email", trimmedEmail || "미입력");
+    formData.append("applicant_email", trimmedEmail || "미입력");
     formData.append("stay_status", stayStatus);
     formData.append("room_count", finalRoomCount);
     formData.append("stay_type", finalSpaceType);
@@ -237,6 +230,10 @@ ${trimmedRequest || "미입력"}
     formData.append("request_details", trimmedRequest || "미입력");
     formData.append("privacy_agreed", agreedPrivacy ? "동의함" : "미동의");
     formData.append("message", formattedSummary);
+
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      formData.append("replyto", trimmedEmail);
+    }
 
     setIsSubmitting(true);
     const controller = new AbortController();
@@ -471,7 +468,8 @@ ${trimmedRequest || "미입력"}
                       <div className="relative">
                         <input 
                           ref={emailInputRef}
-                          type="email" 
+                          type="text"
+                          inputMode="email"
                           value={email}
                           onChange={(e) => {
                             setEmail(e.target.value);
@@ -838,25 +836,25 @@ ${trimmedRequest || "미입력"}
                         initial={{ opacity: 0, y: -6, scale: 0.98 }}
                         animate={{ opacity: 1, y: 0, scale: 1 }}
                         exit={{ opacity: 0, y: -6 }}
-                        className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-accent/30 text-ink text-left space-y-3 shadow-sm"
+                        className="p-4 sm:p-5 rounded-2xl bg-[#FAF8F5] border border-accent/40 text-ink text-left space-y-3 shadow-sm"
                       >
-                        <div className="flex items-center gap-2 text-accent font-semibold text-[14px]">
-                          <Check size={17} className="stroke-[2.5] flex-shrink-0" />
-                          <span>신청서가 성공적으로 접수되었습니다!</span>
+                        <div className="flex items-center gap-2 text-accent font-semibold text-[13.5px] sm:text-[14px]">
+                          <AlertCircle size={17} className="stroke-[2.2] flex-shrink-0" />
+                          <span className="break-keep">아직 접수가 끝나지 않았어요!</span>
                         </div>
-                        <p className="text-[12.5px] text-gray-700 leading-relaxed">
-                          아래 버튼을 눌러 카카오톡 이동 후, 채팅방 하단의{" "}
-                          <strong className="font-semibold text-[#2C2824]">[신청서 제출 완료] 버튼</strong>을 눌러주셔야 1:1 대화방이 열려 답변을 드릴 수 있습니다.
+                        <p className="text-[12.5px] text-gray-700 leading-relaxed break-keep">
+                          아래 버튼을 눌러 카카오톡 채널로 이동한 뒤, 채팅방 하단의{" "}
+                          <strong className="font-semibold text-accent">[신청서 제출 완료]</strong> 버튼을 눌러야 최종 접수됩니다.
                         </p>
                         <div className="pt-0.5">
                           <a
                             href="https://pf.kakao.com/_fhxirX/chat"
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] text-[12.5px] font-semibold transition-all shadow-2xs cursor-pointer group"
+                            className="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] text-[12.5px] font-semibold transition-all shadow-2xs cursor-pointer group"
                           >
                             <MessageCircle size={15} className="flex-shrink-0" />
-                            <span>카카오톡 채널 이동하기</span>
+                            <span>최종 접수 바로가기</span>
                             <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-0.5" />
                           </a>
                         </div>
@@ -1196,20 +1194,24 @@ ${trimmedRequest || "미입력"}
                 <X size={16} />
               </button>
 
-              <div className="w-12 h-12 rounded-full bg-accent/10 border border-accent/25 text-accent flex items-center justify-center mx-auto mb-4">
-                <Check size={22} className="stroke-[2.5]" />
+              <div className="w-12 h-12 rounded-full bg-accent/10 border border-accent/25 text-accent flex items-center justify-center mx-auto mb-3.5">
+                <AlertCircle size={22} className="stroke-[2.2]" />
               </div>
 
-              <h3 className="text-[18px] sm:text-[19px] font-semibold text-[#2C2824] tracking-tight mb-2">
-                신청서가 성공적으로 접수되었습니다!
+              <span className="inline-block px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[11px] font-semibold tracking-wide mb-2.5">
+                1단계 작성 완료 · 마지막 1단계 남음
+              </span>
+
+              <h3 className="text-[18px] sm:text-[19px] font-semibold text-[#2C2824] tracking-tight mb-2.5 break-keep">
+                아직 접수가 끝나지 않았어요!
               </h3>
 
-              <p className="text-[13px] text-gray-600 leading-relaxed mb-6">
-                <span className="block">아래 버튼을 눌러 카카오톡 이동 후,</span>
+              <p className="text-[13px] text-gray-600 leading-relaxed mb-6 break-keep">
+                <span className="block">아래 버튼을 눌러 카카오톡 채널로 이동하신 뒤,</span>
                 <span className="block">
-                  채팅방 하단의 <strong className="font-semibold text-[#2C2824]">[신청서 제출 완료] 버튼</strong>을 눌러주셔야
+                  채팅방 하단의 <strong className="font-semibold text-accent">[신청서 제출 완료]</strong>를 꼭 눌러주세요.
                 </span>
-                <span className="block">1:1 대화방이 열려 답변을 드릴 수 있습니다.</span>
+                <span className="block mt-1.5 text-[12px] text-gray-400">신청서 입력만으로는 1:1 상담방이 열리지 않습니다.</span>
               </p>
 
               <div className="flex flex-col gap-2.5">
@@ -1221,14 +1223,14 @@ ${trimmedRequest || "미입력"}
                   className="w-full py-3.5 px-5 rounded-full bg-[#FEE500] hover:bg-[#F5DC00] text-[#191919] text-[13.5px] font-semibold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer group"
                 >
                   <MessageCircle size={17} className="flex-shrink-0" />
-                  <span>카카오톡 채널 이동하기</span>
+                  <span>최종 접수 바로가기</span>
                   <ArrowRight size={15} className="transition-transform duration-200 group-hover:translate-x-1" />
                 </a>
 
                 <button
                   type="button"
                   onClick={() => setIsSuccessModalOpen(false)}
-                  className="w-full py-2.5 rounded-full text-[12.5px] text-gray-500 hover:text-ink hover:bg-[#FAF8F5] transition-colors cursor-pointer font-medium"
+                  className="w-full py-2 rounded-full text-[12px] text-gray-400 hover:text-gray-600 transition-colors cursor-pointer font-normal"
                 >
                   닫기
                 </button>
