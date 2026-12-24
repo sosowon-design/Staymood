@@ -117,6 +117,19 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
   const [activeAlertField, setActiveAlertField] = useState<"clientName" | "stayName" | "phoneNumber" | "email" | "philosophy" | "privacy" | null>(null);
   const [fieldAlertMessage, setFieldAlertMessage] = useState("");
 
+  // Track desktop (>=1024px) viewport for responsive placeholder copy
+  const [isDesktop, setIsDesktop] = useState(() =>
+    typeof window !== "undefined" ? window.matchMedia("(min-width: 1024px)").matches : true
+  );
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(min-width: 1024px)");
+    const handleChange = (e: MediaQueryListEvent) => setIsDesktop(e.matches);
+    setIsDesktop(mediaQuery.matches);
+    mediaQuery.addEventListener("change", handleChange);
+    return () => mediaQuery.removeEventListener("change", handleChange);
+  }, []);
+
   // Auto-dismiss alert popup after 4 seconds
   useEffect(() => {
     if (activeAlertField) {
@@ -151,6 +164,13 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
       setFieldAlertMessage("연락처를 입력해 주세요.");
       phoneInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       phoneInputRef.current?.focus();
+      return;
+    }
+    if (!email.trim()) {
+      setActiveAlertField("email");
+      setFieldAlertMessage("이메일을 입력해 주세요.");
+      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+      emailInputRef.current?.focus();
       return;
     }
     if (!agreedPrivacy) {
@@ -463,7 +483,7 @@ ${trimmedRequest || "미입력"}
                     </div>
                     <div>
                       <label className="block text-[12px] sm:text-[13px] text-ink font-medium mb-2">
-                        이메일 (선택)
+                        이메일 <span className="text-accent">*</span>
                       </label>
                       <div className="relative">
                         <input 
@@ -478,7 +498,7 @@ ${trimmedRequest || "미입력"}
                           onFocus={() => {
                             if (activeAlertField === "email") setActiveAlertField(null);
                           }}
-                          placeholder="예: stay@example.com (세금계산서 발행 시 필요)" 
+                          placeholder={isDesktop ? "예: stay@example.com (견적서 및 세금계산서 수신용)" : "예: stay@example.com"}
                           className="w-full rounded-xl px-4 py-2.5 text-ink text-[12px] sm:text-[13px] outline-none font-normal shadow-2xs transition-all duration-200 bg-[#FAF8F5] border border-accent/20 hover:border-accent hover:bg-[#F3EFE9] focus:bg-white focus:ring-1 focus:ring-accent" 
                         />
                         <AnimatePresence>
@@ -511,7 +531,7 @@ ${trimmedRequest || "미입력"}
                           onFocus={() => {
                             if (activeAlertField === "stayName") setActiveAlertField(null);
                           }}
-                          placeholder="예: 스테이무드 (미정 시 비워두세요)" 
+                          placeholder="예: 스테이 온을 (미정 시 비워두세요)" 
                           className="w-full rounded-xl px-4 py-2.5 text-ink text-[12px] sm:text-[13px] outline-none font-normal shadow-2xs transition-all duration-200 bg-[#FAF8F5] border border-accent/20 hover:border-accent hover:bg-[#F3EFE9] focus:bg-white focus:ring-1 focus:ring-accent" 
                         />
                         <AnimatePresence>
@@ -1137,8 +1157,8 @@ ${trimmedRequest || "미입력"}
                 <div>
                   <h4 className="font-semibold text-ink mb-1">1. 수집하는 개인정보 항목</h4>
                   <div className="space-y-1">
-                    <p>필수 항목: 성함, 연락처, 숙소 운영 상태, 숙소 유형, 희망 플랜, 희망 오픈 일정</p>
-                    <p>선택 항목: 이메일, 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
+                    <p>필수 항목: 성함, 연락처, 이메일, 숙소 운영 상태, 숙소 유형, 희망 플랜, 희망 오픈 일정</p>
+                    <p>선택 항목: 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
                   </div>
                 </div>
                 <div>
