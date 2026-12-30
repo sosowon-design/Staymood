@@ -196,17 +196,17 @@ export default function Services() {
                 <div className="hidden md:block text-[13px] text-gray-600 leading-relaxed font-normal mt-2 text-left">
                   <p>
                     <span>스테이무드는 공간 고유의 분위기를 반영한 맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 </span>
-                    <span className="lg:block">전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
+                    <span className="lg:block">전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 꼼꼼하게 관리해 드립니다.</span>
                   </p>
                 </div>
 
-                {/* Mobile version: line breaks before 맞춤 설계로, 온전히, and 케어해 on mobile only */}
+                {/* Mobile version: line breaks before 맞춤 설계로, 온전히, and 관리해 on mobile only */}
                 <div className="block md:hidden text-[13px] text-gray-600 leading-relaxed font-normal mt-3 pb-2 text-center sm:text-left">
                   <p>
                     <span>스테이무드는 공간 고유의 분위기를 반영한 </span>
                     <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 </span>
-                    <span className="block sm:inline">온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 </span>
-                    <span className="block sm:inline">케어해 드립니다.</span>
+                    <span className="block sm:inline">온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 꼼꼼하게 </span>
+                    <span className="block sm:inline">관리해 드립니다.</span>
                   </p>
                 </div>
               </div>
