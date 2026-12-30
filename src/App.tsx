@@ -29,7 +29,9 @@ const allProjects = [
 ];
 
 export default function App() {
-  const [currentPage, setCurrentPage] = useState<"home" | "projects">("home");
+  const [currentPage, setCurrentPage] = useState<"home" | "projects">(() =>
+    typeof window !== "undefined" && window.location.hash === "#portfolio" ? "projects" : "home"
+  );
   const [isPhilosophyModalOpen, setIsPhilosophyModalOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isConsultModalOpen, setIsConsultModalOpen] = useState(false);
@@ -121,10 +123,39 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
+  useEffect(() => {
+    const syncPageFromHash = () => {
+      if (window.location.hash === "#portfolio") {
+        setCurrentPage("projects");
+      } else {
+        setCurrentPage("home");
+      }
+    };
+
+    window.addEventListener("popstate", syncPageFromHash);
+    window.addEventListener("hashchange", syncPageFromHash);
+    return () => {
+      window.removeEventListener("popstate", syncPageFromHash);
+      window.removeEventListener("hashchange", syncPageFromHash);
+    };
+  }, []);
+
+  const handleViewAllProjects = () => {
+    if (window.location.hash !== "#portfolio") {
+      window.history.pushState({ page: "projects" }, "", "#portfolio");
+    }
+    setCurrentPage("projects");
+  };
+
   const handleBackToHome = () => {
     setActiveSectionOverride("about");
     setPendingScroll("about");
     setCurrentPage("home");
+    if (window.history.state?.page === "projects") {
+      window.history.back();
+    } else if (window.location.hash === "#portfolio") {
+      window.history.replaceState({ page: "home" }, "", window.location.pathname + window.location.search);
+    }
     setTimeout(() => {
       setActiveSectionOverride(null);
     }, 1400);
@@ -133,6 +164,9 @@ export default function App() {
   const handleNavigate = (href: string) => {
     const id = href.replace("#", "");
     if (currentPage !== "home") {
+      if (window.location.hash === "#portfolio") {
+        window.history.replaceState({ page: "home" }, "", window.location.pathname + window.location.search);
+      }
       setPendingScroll(id);
       setCurrentPage("home");
     } else {
@@ -170,9 +204,9 @@ export default function App() {
     >
       <Hero />
       <BrandPhilosophy />
-      <Portfolio onViewAll={() => setCurrentPage("projects")} />
-      <Services onViewPortfolio={() => setCurrentPage("projects")} />
-      <Contact onViewPortfolio={() => setCurrentPage("projects")} />
+      <Portfolio onViewAll={handleViewAllProjects} />
+      <Services onViewPortfolio={handleViewAllProjects} />
+      <Contact onViewPortfolio={handleViewAllProjects} />
       <Footer />
     </motion.div>
   );
@@ -183,22 +217,9 @@ export default function App() {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.6 }}
-      className="pt-20 sm:pt-40 pb-0 bg-[#F2ECE4] min-h-screen text-ink font-sans flex flex-col justify-between"
+      className="pt-36 sm:pt-40 pb-0 bg-[#F2ECE4] min-h-screen text-ink font-sans flex flex-col justify-between"
     >
       <div className="max-w-6xl mx-auto px-6 md:px-12 pb-20 w-full">
-        {/* Elegant Floating Top Bar with Redesigned Back to Home Button */}
-        <div className="flex items-center justify-between mb-14 sm:mb-10">
-          <motion.button 
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            onClick={handleBackToHome}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF8F5] border border-[#8F7A63]/35 text-[13px] text-[#7A6652] font-medium hover:bg-[#8F7A63] hover:border-[#8F7A63] hover:text-white transition-all duration-200 cursor-pointer font-sans group"
-          >
-            <ArrowLeft size={15} className="group-hover:-translate-x-0.5 transition-transform" />
-            <span>메인 홈으로 돌아가기</span>
-          </motion.button>
-        </div>
-        
         <div className="mb-12 text-center max-w-2xl mx-auto space-y-2.5 pt-2">
           {/* Unified Annotation Tag matching Selected Portfolio Cases on Main page */}
           <motion.div 

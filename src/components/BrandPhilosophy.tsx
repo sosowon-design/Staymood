@@ -184,15 +184,15 @@ export default function BrandPhilosophy() {
           </motion.p>
         </div>
 
-        {/* Tab Navigation Buttons - fit cleanly without horizontal scroll on mobile */}
-        <div className="relative flex flex-wrap justify-center items-center gap-1.5 sm:gap-3 -mx-1 sm:mx-0 border-b border-accent/20 pb-4 sm:pb-6 font-sans">
+        {/* Tab Navigation Buttons - full-width 3-column grid aligned with cards on mobile, centered flex on tablet/PC */}
+        <div className="relative grid grid-cols-3 sm:flex sm:flex-wrap sm:justify-center items-center gap-2 sm:gap-3 border-b border-accent/20 pb-4 sm:pb-6 font-sans w-full">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[12px] sm:text-[13px] font-sans transition-all duration-300 cursor-pointer shadow-xs whitespace-nowrap ${
+                className={`w-full sm:w-auto flex items-center justify-center gap-1 sm:gap-2 px-1.5 py-2.5 sm:px-5 rounded-full text-[12px] sm:text-[13px] font-sans transition-all duration-300 cursor-pointer shadow-xs whitespace-nowrap ${
                   isActive
                     ? "bg-accent text-white shadow-md ring-2 ring-accent/30 font-semibold sm:font-medium"
                     : "bg-white text-[#2C2824] sm:text-gray-600 hover:text-ink hover:bg-white/90 border border-accent/35 sm:border-accent/20 font-semibold sm:font-medium"
