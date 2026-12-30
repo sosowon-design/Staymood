@@ -139,7 +139,7 @@ export default function BrandPhilosophy() {
   const tabs: { id: TabType; label: string; num: string }[] = [
     { id: "philosophy", label: "핵심 가치", num: "01" },
     { id: "services", label: "핵심 서비스", num: "02" },
-    { id: "process", label: "제작 진행 절차", num: "03" },
+    { id: "process", label: "진행 절차", num: "03" },
   ];
 
   return (
@@ -184,21 +184,21 @@ export default function BrandPhilosophy() {
           </motion.p>
         </div>
 
-        {/* Tab Navigation Buttons - matching Core Services & Pricing design with natural mobile slide bar */}
-        <div className="relative flex flex-nowrap sm:flex-wrap overflow-x-auto sm:overflow-visible justify-start sm:justify-center items-center gap-2.5 sm:gap-3 border-b border-accent/20 pb-3 sm:pb-6 px-1.5 sm:px-0 mx-0 sm:mx-0 font-sans sm:scrollbar-none sm:[scrollbar-width:none] sm:[-ms-overflow-style:none] sm:[&::-webkit-scrollbar]:hidden [&::-webkit-scrollbar]:h-1.5 [&::-webkit-scrollbar-track]:bg-accent/10 [&::-webkit-scrollbar-track]:rounded-full [&::-webkit-scrollbar-thumb]:bg-accent/40 hover:[&::-webkit-scrollbar-thumb]:bg-accent/60 [&::-webkit-scrollbar-thumb]:rounded-full touch-pan-x">
+        {/* Tab Navigation Buttons - fit cleanly without horizontal scroll on mobile */}
+        <div className="relative flex flex-wrap justify-center items-center gap-1.5 sm:gap-3 -mx-1 sm:mx-0 border-b border-accent/20 pb-4 sm:pb-6 font-sans">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex-shrink-0 flex items-center gap-2 px-4.5 py-2.5 sm:px-5 rounded-full text-[13px] font-sans transition-all duration-300 cursor-pointer shadow-xs ${
+                className={`flex items-center gap-1.5 sm:gap-2 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-[12px] sm:text-[13px] font-sans transition-all duration-300 cursor-pointer shadow-xs whitespace-nowrap ${
                   isActive
                     ? "bg-accent text-white shadow-md ring-2 ring-accent/30 font-semibold sm:font-medium"
                     : "bg-white text-[#2C2824] sm:text-gray-600 hover:text-ink hover:bg-white/90 border border-accent/35 sm:border-accent/20 font-semibold sm:font-medium"
                 }`}
               >
-                <span className={`text-[12px] font-bold tracking-wide ${isActive ? "text-white" : "text-accent"}`}>
+                <span className={`text-[11px] sm:text-[12px] font-bold tracking-wide ${isActive ? "text-white" : "text-accent"}`}>
                   {tab.num}
                 </span>
                 <span className="tracking-tight">{tab.label}</span>

@@ -212,7 +212,7 @@ export default function Services() {
           </div>
 
           <p className="text-[12px] sm:text-[12.5px] text-gray-500 font-normal text-center lg:text-right break-keep pt-1">
-            ※ 모든 제작 비용 및 월 관리비는 <span className="font-medium text-gray-700">부가세 별도(VAT 별도)</span> 기준이며, 세금계산서 및 현금영수증 발행이 가능합니다.
+            ※ 모든 제작 비용 및 월 관리비는 <span className="font-medium text-gray-700">부가세 별도</span> 기준이며, 세금계산서 및 현금영수증 발행이 가능합니다.
           </p>
         </div>
 

@@ -92,7 +92,7 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
   const [stayName, setStayName] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
   const [email, setEmail] = useState("");
-  const [stayStatus, setStayStatus] = useState("현재 운영 중");
+  const [stayStatus, setStayStatus] = useState("운영 중");
   const [roomCount, setRoomCount] = useState("1개");
   const [customRoomCount, setCustomRoomCount] = useState("");
   const [spaceType, setSpaceType] = useState("독채 펜션");
@@ -305,7 +305,7 @@ ${trimmedRequest || "미입력"}
       setStayName("");
       setPhoneNumber("");
       setEmail("");
-      setStayStatus("현재 운영 중");
+      setStayStatus("운영 중");
       setRoomCount("1개");
       setCustomRoomCount("");
       setSpaceType("독채 펜션");
@@ -552,7 +552,7 @@ ${trimmedRequest || "미입력"}
                     </label>
                     <div className="grid grid-cols-3 gap-2.5">
                       {[
-                        { id: "operating", label: "현재 운영 중" },
+                        { id: "operating", label: "운영 중" },
                         { id: "preparing", label: "오픈 준비 중" },
                         { id: "planning", label: "기획 단계" },
                       ].map((item) => {
@@ -562,7 +562,7 @@ ${trimmedRequest || "미입력"}
                             key={item.id}
                             type="button"
                             onClick={() => setStayStatus(item.label)}
-                            className={`h-[44px] px-3 rounded-xl text-center border transition-all duration-200 cursor-pointer shadow-2xs flex items-center justify-center text-[11px] sm:text-[12.5px] font-medium ${
+                            className={`h-[44px] px-2 sm:px-3 rounded-xl text-center border transition-all duration-200 cursor-pointer shadow-2xs flex items-center justify-center text-[12px] sm:text-[12.5px] font-medium ${
                               isChecked
                                 ? "bg-accent text-white border-accent shadow-xs"
                                 : "bg-[#FAF8F5] border-accent/20 text-gray-700 hover:border-accent hover:bg-[#F0E9DF] hover:text-[#2C2824]"
@@ -801,7 +801,7 @@ ${trimmedRequest || "미입력"}
                         setAgreedPrivacy(e.target.checked);
                         if (activeAlertField === "privacy") setActiveAlertField(null);
                       }}
-                      className="w-4 h-4 rounded text-accent accent-accent focus:ring-accent cursor-pointer flex-shrink-0 mt-0.5 sm:mt-0"
+                      className="w-[18px] h-[18px] sm:w-4 sm:h-4 rounded text-accent accent-accent focus:ring-accent cursor-pointer flex-shrink-0 mt-0.5 sm:mt-0"
                     />
                     <div className="flex-1 flex items-center gap-1.5 sm:gap-2">
                       <span className="text-[12px] sm:text-[12.5px] text-accent sm:text-gray-700 font-normal leading-relaxed inline-flex flex-wrap sm:flex-nowrap items-center gap-1.5">
@@ -811,7 +811,7 @@ ${trimmedRequest || "미입력"}
                         <button
                           type="button"
                           onClick={() => setIsPrivacyModalOpen(true)}
-                          className="text-[11px] sm:text-[11.5px] text-gray-500 underline hover:text-accent flex-shrink-0 whitespace-nowrap cursor-pointer"
+                          className="text-[12px] sm:text-[11.5px] text-gray-500 underline hover:text-accent flex-shrink-0 whitespace-nowrap cursor-pointer"
                         >
                           상세보기
                         </button>

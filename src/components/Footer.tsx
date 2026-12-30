@@ -87,7 +87,7 @@ export default function Footer() {
                 </div>
                 <p className="flex items-center justify-center md:justify-start gap-2">
                   <Instagram size={14} className="text-accent flex-shrink-0" />
-                  <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                  <a href="https://www.instagram.com/staymood_web" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                     인스타그램: @staymood_web
                   </a>
                 </p>

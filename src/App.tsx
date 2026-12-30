@@ -343,27 +343,27 @@ export default function App() {
           zIndex: 9999,
         }}
       >
-        {/* Consultation Inquiry Floating Button (빠른 상담 플로팅 버튼 - 44px mobile / 52px tablet & PC) */}
+        {/* Consultation Inquiry Floating Button (빠른 상담 플로팅 버튼 - 52px) */}
         <button
           type="button"
           data-floating-consult-btn
           onClick={() => setIsConsultModalOpen((prev) => !prev)}
-          className="w-11 h-11 md:w-13 md:h-13 rounded-full bg-accent text-white flex items-center justify-center transition-all shadow-lg cursor-pointer hover:bg-accent-dark hover:scale-105 active:scale-95 border border-accent/25"
+          className="w-13 h-13 rounded-full bg-accent text-white flex items-center justify-center transition-all shadow-lg cursor-pointer hover:bg-accent-dark hover:scale-105 active:scale-95 border border-accent/25"
           aria-label="스테이무드 빠른 상담"
           title="스테이무드 빠른 상담"
         >
-          <MessageCircle className="w-[18px] h-[18px] md:w-[22px] md:h-[22px]" />
+          <MessageCircle className="w-[22px] h-[22px]" />
         </button>
 
-        {/* Back to Top Button (최상단 이동 버튼 - 44px mobile / 52px tablet & PC) */}
+        {/* Back to Top Button (최상단 이동 버튼 - 52px) */}
         <button
           type="button"
           onClick={scrollToTop}
-          className="w-11 h-11 md:w-13 md:h-13 rounded-full bg-white/95 backdrop-blur-md border border-accent/20 flex items-center justify-center transition-all text-accent shadow-lg cursor-pointer hover:bg-accent hover:text-white hover:border-accent hover:scale-105 active:scale-95"
+          className="w-13 h-13 rounded-full bg-white/95 backdrop-blur-md border border-accent/20 flex items-center justify-center transition-all text-accent shadow-lg cursor-pointer hover:bg-accent hover:text-white hover:border-accent hover:scale-105 active:scale-95"
           aria-label="최상단으로 이동"
           title="최상단으로 이동"
         >
-          <ArrowUp className="w-[18px] h-[18px] md:w-[22px] md:h-[22px]" />
+          <ArrowUp className="w-[22px] h-[22px]" />
         </button>
       </div>
 
