@@ -79,7 +79,7 @@ export default function Navbar({
   }, [currentPage, activeSectionOverride]);
 
   const navLinks = [
-    { id: "about", name: "스테이무드 소개", href: "#about" },
+    { id: "about", name: "제작 기준", href: "#about" },
     { id: "work", name: "포트폴리오", href: "#work" },
     { id: "services", name: "가격 안내", href: "#services" },
   ];
@@ -201,7 +201,7 @@ export default function Navbar({
                   : "bg-white/20 border border-white/40 text-white hover:bg-accent hover:border-accent hover:text-white backdrop-blur-sm"
             }`}
           >
-            제작 문의하기
+            상담 신청하기
             {activeSection === "contact" && (
               <motion.span 
                 layoutId="activeNavDiagonalDot"
@@ -264,7 +264,7 @@ export default function Navbar({
                   );
                 })}
 
-                {/* 제작 문의하기 button in mobile menu */}
+                {/* 상담 신청하기 button in mobile menu */}
                 <a 
                   href="#contact"
                   onClick={(e) => handleMobileNavClick(e, "#contact")}
@@ -273,7 +273,7 @@ export default function Navbar({
                   {currentSection === "contact" && (
                     <span className="w-1.5 h-1.5 rounded-full bg-white/90 animate-pulse" />
                   )}
-                  <span>제작 문의하기</span>
+                  <span>상담 신청하기</span>
                 </a>
               </>
             );

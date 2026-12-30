@@ -80,11 +80,11 @@ export default function ConsultationModal({
           <div className="py-3 space-y-2.5 text-[12.5px]">
             {/* Kakao Inquiry Row - Direct click to open KakaoTalk with hover arrow button */}
             <a
-              href="https://pf.kakao.com/_fhxirX"
+              href="https://pf.kakao.com/_fhxirX/chat"
               target="_blank"
               rel="noopener noreferrer"
               className="group p-2.5 rounded-xl bg-[#FAF8F5] hover:bg-white border border-accent/15 hover:border-accent/40 hover:shadow-md transition-all duration-200 flex items-center justify-between gap-2.5 cursor-pointer transform hover:-translate-y-0.5"
-              title="카카오톡 채널로 이동"
+              title="카카오톡 상담으로 이동"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <div className="w-8 h-8 rounded-lg bg-accent/10 group-hover:bg-accent text-accent group-hover:text-white flex items-center justify-center flex-shrink-0 transition-colors duration-200">
@@ -92,7 +92,7 @@ export default function ConsultationModal({
                 </div>
                 <div className="min-w-0 flex-1">
                   <span className="font-medium text-ink block truncate group-hover:text-accent transition-colors">
-                    카카오톡 채널: @스테이무드
+                    카카오톡 상담: @스테이무드
                   </span>
                 </div>
               </div>

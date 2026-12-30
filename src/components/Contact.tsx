@@ -97,7 +97,7 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
   const [customRoomCount, setCustomRoomCount] = useState("");
   const [spaceType, setSpaceType] = useState("독채 펜션");
   const [customSpaceType, setCustomSpaceType] = useState("");
-  const [budget, setBudget] = useState("STANDARD (최대 3페이지 / 180만~)");
+  const [budget, setBudget] = useState("STANDARD (총 4페이지 / 180만~)");
   const [timeline, setTimeline] = useState("2~3주 이내");
   const [customTimeline, setCustomTimeline] = useState("");
   const [referenceInfo, setReferenceInfo] = useState("");
@@ -164,13 +164,6 @@ export default function Contact({ variant, onViewPortfolio }: { variant?: "minim
       setFieldAlertMessage("연락처를 입력해 주세요.");
       phoneInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
       phoneInputRef.current?.focus();
-      return;
-    }
-    if (!email.trim()) {
-      setActiveAlertField("email");
-      setFieldAlertMessage("이메일을 입력해 주세요.");
-      emailInputRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
-      emailInputRef.current?.focus();
       return;
     }
     if (!agreedPrivacy) {
@@ -317,7 +310,7 @@ ${trimmedRequest || "미입력"}
       setCustomRoomCount("");
       setSpaceType("독채 펜션");
       setCustomSpaceType("");
-      setBudget("STANDARD (최대 3페이지 / 180만~)");
+      setBudget("STANDARD (총 4페이지 / 180만~)");
       setTimeline("2~3주 이내");
       setCustomTimeline("");
       setReferenceInfo("");
@@ -483,7 +476,7 @@ ${trimmedRequest || "미입력"}
                     </div>
                     <div>
                       <label className="block text-[12px] sm:text-[13px] text-ink font-medium mb-2">
-                        이메일 <span className="text-accent">*</span>
+                        이메일 (선택)
                       </label>
                       <div className="relative">
                         <input 
@@ -672,9 +665,9 @@ ${trimmedRequest || "미입력"}
                       </label>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {[
-                          "STANDARD (최대 3페이지 / 180만~)",
-                          "DELUXE (최대 6페이지 / 300만~)",
-                          "PREMIUM (최대 10페이지 / 420만~)",
+                          "STANDARD (총 4페이지 / 180만~)",
+                          "DELUXE (총 7페이지 / 300만~)",
+                          "PREMIUM (총 11페이지 / 420만~)",
                           "상담 후 맞춤 견적"
                         ].map((b) => (
                           <button
@@ -863,7 +856,7 @@ ${trimmedRequest || "미입력"}
                           <span className="break-keep">아직 접수가 끝나지 않았어요!</span>
                         </div>
                         <p className="text-[12.5px] text-gray-700 leading-relaxed break-keep">
-                          아래 버튼을 눌러 카카오톡 채널로 이동한 뒤, 채팅방 하단의{" "}
+                          아래 버튼을 눌러 카카오톡 채팅방으로 이동하신 뒤, 채팅방 하단의{" "}
                           <strong className="font-semibold text-accent">[신청서 제출 완료]</strong> 버튼을 눌러야 최종 접수됩니다.
                         </p>
                         <div className="pt-0.5">
@@ -1033,7 +1026,7 @@ ${trimmedRequest || "미입력"}
             >
               {/* KakaoTalk */}
               <a
-                href="https://pf.kakao.com/_fhxirX"
+                href="https://pf.kakao.com/_fhxirX/chat"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="bg-[#FAF8F5] hover:bg-white py-4 px-5 sm:p-5 rounded-2xl border border-accent/20 flex items-center justify-between md:max-lg:flex-col md:max-lg:items-center md:max-lg:text-center md:max-lg:justify-between lg:flex-row lg:items-center lg:justify-between shadow-2xs hover:border-accent hover:shadow-md transition-all duration-200 group cursor-pointer min-h-[86px] sm:min-h-[110px] md:max-lg:h-full md:max-lg:min-h-[175px]"
@@ -1157,8 +1150,8 @@ ${trimmedRequest || "미입력"}
                 <div>
                   <h4 className="font-semibold text-ink mb-1">1. 수집하는 개인정보 항목</h4>
                   <div className="space-y-1">
-                    <p>필수 항목: 성함, 연락처, 이메일, 숙소 운영 상태, 숙소 유형, 희망 플랜, 희망 오픈 일정</p>
-                    <p>선택 항목: 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
+                    <p>필수 항목: 성함, 연락처, 숙소 운영 상태, 숙소 유형, 희망 플랜, 희망 오픈 일정</p>
+                    <p>선택 항목: 이메일, 숙소명, 객실 수, 운영 중인 채널, 제작 요청사항</p>
                   </div>
                 </div>
                 <div>
@@ -1227,11 +1220,11 @@ ${trimmedRequest || "미입력"}
               </h3>
 
               <p className="text-[13px] text-gray-600 leading-relaxed mb-6 break-keep">
-                <span className="block">아래 버튼을 눌러 카카오톡 채널로 이동하신 뒤,</span>
+                <span className="block">아래 버튼을 눌러 카카오톡 채팅방으로 이동하신 뒤,</span>
                 <span className="block">
                   채팅방 하단의 <strong className="font-semibold text-accent">[신청서 제출 완료]</strong>를 꼭 눌러주세요.
                 </span>
-                <span className="block mt-1.5 text-[12px] text-gray-400">신청서 입력만으로는 1:1 상담방이 열리지 않습니다.</span>
+                <span className="block mt-1.5 text-[12px] text-gray-400">신청서 입력만으로는 1:1 상담이 시작되지 않습니다.</span>
               </p>
 
               <div className="flex flex-col gap-2.5">

@@ -65,7 +65,7 @@ export default function Footer() {
               <div className="space-y-2 text-[13px] text-white/80 font-normal leading-relaxed text-center md:text-left flex flex-col items-center md:items-start">
                 <p className="flex items-center justify-center md:justify-start gap-2">
                   <MessageCircle size={14} className="text-accent flex-shrink-0" />
-                  <a href="https://pf.kakao.com/_fhxirX" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
+                  <a href="https://pf.kakao.com/_fhxirX/chat" target="_blank" rel="noopener noreferrer" className="hover:text-accent transition-colors">
                     카카오톡: @스테이무드
                   </a>
                 </p>
@@ -208,8 +208,8 @@ export default function Footer() {
                     <div>
                       <h4 className="font-semibold text-ink text-[13px] mb-1">2. 수집하는 개인정보의 항목</h4>
                       <p>
-                        - 필수 항목: 성함, 연락처, 이메일<br />
-                        - 선택 항목: 숙소명, SNS 계정 또는 참고 링크, 공간 소개 및 상세 요청사항
+                        - 필수 항목: 성함, 연락처<br />
+                        - 선택 항목: 이메일, 숙소명, SNS 계정 또는 참고 링크, 공간 소개 및 상세 요청사항
                       </p>
                     </div>
 
@@ -230,10 +230,10 @@ export default function Footer() {
                     <div>
                       <h4 className="font-semibold text-ink text-[13px] mb-1">5. 정보주체의 권리 및 행사 방법</h4>
                       <p>
-                        고객님께서는 언제든지 등록되어 있는 본인의 개인정보 열람, 정정, 삭제 및 처리 정지를 요청하실 수 있으며, 카카오톡 채널(@스테이무드) 또는 이메일(staymood.web@gmail.com)을 통해 즉시 처리 가능합니다.
+                        고객님께서는 언제든지 등록되어 있는 본인의 개인정보 열람, 정정, 삭제 및 처리 정지를 요청하실 수 있으며, 카카오톡 상담(@스테이무드) 또는 이메일(staymood.web@gmail.com)을 통해 즉시 처리 가능합니다.
                       </p>
                       <p className="mt-1.5 font-medium text-ink">
-                        개인정보 보호책임자: 조혜민 대표 (이메일: staymood.web@gmail.com / 카카오톡 채널: @스테이무드)
+                        개인정보 보호책임자: 조혜민 대표 (이메일: staymood.web@gmail.com / 카카오톡 상담: @스테이무드)
                       </p>
                     </div>
 

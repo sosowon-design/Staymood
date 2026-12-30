@@ -19,7 +19,7 @@ export default function Hero() {
   };
 
   const openKakaoChat = () => {
-    window.open('https://pf.kakao.com/_fhxirX', '_blank');
+    window.open('https://pf.kakao.com/_fhxirX/chat', '_blank');
   };
 
   const handleCopyEmail = (e: React.MouseEvent) => {
@@ -90,7 +90,7 @@ export default function Hero() {
               className="max-w-xl text-[14px] md:text-[15.5px] text-white/95 font-sans font-normal leading-relaxed mb-9 sm:mb-7 md:max-lg:mb-10 drop-shadow-[0_2px_6px_rgba(0,0,0,0.7)] text-center sm:text-left md:max-lg:text-center lg:text-left mx-auto sm:mx-0 md:max-lg:mx-auto lg:mx-0 break-keep"
             >
               <span className="hidden sm:inline">
-                <span>숙소 본연의 결을 읽어내는 1:1 맞춤 설계로 공간의 고유한 무드를 담아내고,</span>
+                <span>숙소 본연의 결을 읽어내는 1:1 맞춤 설계로 공간의 고유한 무드를 담아내고,{" "}</span>
                 <br />
                 <span>실제 예약 전환으로 이어지는 하이엔드 웹사이트를 완성합니다.</span>
               </span>
@@ -150,7 +150,7 @@ export default function Hero() {
               <div className="text-[14px] font-semibold text-white group-hover:text-[#dbccbc] transition-colors pt-0.5">
                 <span className="drop-shadow-sm">@스테이무드 (staymood_web)</span>
               </div>
-              <p className="text-[11px] text-[#c8b39e] font-medium drop-shadow-sm pt-1">1:1 카카오톡 채널</p>
+              <p className="text-[11px] text-[#c8b39e] font-medium drop-shadow-sm pt-1">1:1 카카오톡 상담</p>
             </motion.div>
 
             <motion.div
