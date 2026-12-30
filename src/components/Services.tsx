@@ -200,11 +200,13 @@ export default function Services() {
                   </p>
                 </div>
 
-                {/* Mobile version: merged into a single paragraph with extra top and bottom spacing */}
+                {/* Mobile version: line breaks before 맞춤 설계로, 온전히, and 케어해 on mobile only */}
                 <div className="block md:hidden text-[13px] text-gray-600 leading-relaxed font-normal mt-3 pb-2 text-center sm:text-left">
                   <p>
                     <span>스테이무드는 공간 고유의 분위기를 반영한 </span>
-                    <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 케어해 드립니다.</span>
+                    <span className="block sm:inline">맞춤 설계로 감도 높은 웹사이트를 완성합니다. 대표님께서 기술적인 번거로움 없이 숙소 운영에만 </span>
+                    <span className="block sm:inline">온전히 집중하실 수 있도록 전담 관리 플랜을 통해 호스팅·보안(SSL) 유지와 세부 수정을 안전하게 </span>
+                    <span className="block sm:inline">케어해 드립니다.</span>
                   </p>
                 </div>
               </div>
@@ -212,7 +214,7 @@ export default function Services() {
           </div>
 
           <p className="text-[12px] sm:text-[12.5px] text-gray-500 font-normal text-center lg:text-right break-keep pt-1">
-            ※ 모든 제작 비용 및 월 관리비는 <span className="font-medium text-gray-700">부가세 별도</span> 기준이며, 세금계산서 및 현금영수증 발행이 가능합니다.
+            ※ 모든 비용은 <span className="font-medium text-gray-700">부가세 별도</span>이며, 세금계산서·현금영수증 발행 가능합니다.
           </p>
         </div>
 
