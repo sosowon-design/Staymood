@@ -91,10 +91,15 @@ export default function Footer() {
                     인스타그램: @staymood_web
                   </a>
                 </p>
-                <p className="flex items-center justify-center md:justify-start gap-2">
-                  <Clock size={14} className="text-accent flex-shrink-0" />
-                  <span>평일 10:00 ~ 19:00 (주말·공휴일 휴무)</span>
-                </p>
+                <div className="space-y-1 flex flex-col items-center md:items-start">
+                  <p className="flex items-center justify-center md:justify-start gap-2">
+                    <Clock size={14} className="text-accent flex-shrink-0" />
+                    <span>평일 10:00 ~ 19:00 (주말·공휴일 휴무)</span>
+                  </p>
+                  <p className="text-[12px] text-white/60 md:pl-[22px] break-keep">
+                    휴일 문의는 평일에 순차 답변드립니다.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

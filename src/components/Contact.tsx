@@ -330,10 +330,126 @@ ${trimmedRequest || "미입력"}
   };
 
   return (
-    <section 
-      id="contact" 
-      className="scroll-mt-16 sm:scroll-mt-20 pt-24 md:pt-32 pb-0 bg-[#FAF8F5] text-ink border-t border-accent/15 overflow-hidden"
-    >
+    <>
+      {/* SECTION BLOCK 1: 자주 묻는 질문 (FAQ) */}
+      <section className="bg-[#FAF8F5] border-t border-accent/15 py-24 md:py-32 font-sans text-ink overflow-hidden">
+
+          <div className="max-w-6xl mx-auto w-full px-6 md:px-12">
+            {/* Centered Section Header */}
+            <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12 flex flex-col items-center">
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                className="flex justify-center"
+              >
+                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent/10 border border-accent/20 text-[12px] font-sans tracking-wider text-accent font-semibold uppercase shadow-2xs">
+                  <MessageCircle size={13} className="text-accent" />
+                  <span>FAQ</span>
+                </span>
+              </motion.div>
+              <motion.h2
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1, duration: 0.8 }}
+                className="text-[24px] sm:text-[30px] md:max-lg:text-[28px] font-sans font-semibold text-ink leading-snug text-center"
+              >
+                <span className="hidden sm:inline text-[#2C2824]">홈페이지 제작 시 </span>
+                <span className="inline">
+                  <span className="text-[#2C2824] sm:text-accent">자주 묻는 </span>
+                  <span className="text-accent">질문</span>
+                </span>
+              </motion.h2>
+              <motion.p
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.15, duration: 0.8 }}
+                className="text-[14px] sm:text-[15px] text-gray-600 font-sans font-normal leading-relaxed pt-0.5 text-center mx-auto break-keep"
+              >
+                <span>숙소 대표님들께서 제작부터 오픈 후 운영까지 </span>
+                <span className="block sm:inline">가장 많이 궁금해하시는 내용을 모았습니다.</span>
+              </motion.p>
+            </div>
+
+            {/* Individual Rounded Rectangular FAQ Cards */}
+            <div className="flex flex-col gap-3.5 text-left">
+              {faqItems.map((item, idx) => {
+                const isOpen = openFaqIndex === idx;
+                return (
+                  <motion.div
+                    key={item.question}
+                    initial={{ opacity: 0, y: 12 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: idx * 0.05, duration: 0.5 }}
+                    className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
+                      isOpen
+                        ? "bg-white border-accent/45 shadow-sm"
+                        : "bg-white hover:bg-[#FAF8F5] border-accent/20 hover:border-accent/40 shadow-xs"
+                    }`}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
+                      aria-expanded={isOpen}
+                      className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer group"
+                    >
+                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+                        <span className="text-[13px] sm:text-[14px] font-semibold text-accent flex-shrink-0 leading-snug">
+                          Q{idx + 1}.
+                        </span>
+                        <span
+                          className={`text-[13px] sm:text-[14px] font-medium leading-snug transition-colors break-keep ${
+                            isOpen ? "text-[#2C2824]" : "text-ink group-hover:text-[#2C2824]"
+                          }`}
+                        >
+                          {item.question}
+                        </span>
+                      </div>
+                      <div
+                        className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 border ${
+                          isOpen
+                            ? "bg-accent text-white border-accent"
+                            : "bg-[#FAF8F5] text-accent-dark border-accent/20 group-hover:bg-accent group-hover:text-white group-hover:border-accent"
+                        }`}
+                      >
+                        <ChevronDown
+                          size={16}
+                          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
+                        />
+                      </div>
+                    </button>
+
+                    <AnimatePresence initial={false}>
+                      {isOpen && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: "auto", opacity: 1 }}
+                          exit={{ height: 0, opacity: 0 }}
+                          transition={{ duration: 0.22, ease: "easeOut" }}
+                          className="overflow-hidden"
+                        >
+                          <div className="px-5 pb-5 sm:px-6 sm:pb-5 pt-3.5 border-t border-accent/15 text-[13px] sm:text-[14px] text-gray-600 font-normal leading-relaxed break-keep whitespace-pre-line">
+                            {item.answer}
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+          </div>
+      </section>
+
+      {/* SECTION BLOCK 2: PROJECT INQUIRY & Streamlined Project Briefing Sheet */}
+      <section
+        id="contact"
+        className="scroll-mt-16 sm:scroll-mt-20 py-24 md:py-32 bg-[#F2ECE4] text-ink border-t border-accent/15 overflow-hidden"
+      >
       <div className="max-w-6xl mx-auto w-full px-6 md:px-12 flex flex-col gap-16">
         
         {/* Main Section Header */}
@@ -914,124 +1030,15 @@ ${trimmedRequest || "미입력"}
           </motion.div>
         </div>
 
-        {/* SECTION BLOCK 2: 자주 묻는 질문 (FAQ) */}
-        <div className="mt-8 md:mt-12 w-screen relative left-1/2 -translate-x-1/2 bg-[#F2ECE4] border-t border-accent/15 py-24 md:py-32 font-sans">
-          <div className="max-w-6xl mx-auto w-full px-6 md:px-12">
-            {/* Centered Section Header */}
-            <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12 flex flex-col items-center">
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="flex justify-center"
-              >
-                <span className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-accent/10 border border-accent/20 text-[12px] font-sans tracking-wider text-accent font-semibold uppercase shadow-2xs">
-                  <MessageCircle size={13} className="text-accent" />
-                  <span>FAQ</span>
-                </span>
-              </motion.div>
-              <motion.h2
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1, duration: 0.8 }}
-                className="text-[24px] sm:text-[30px] md:max-lg:text-[28px] font-sans font-semibold text-ink leading-snug text-center"
-              >
-                <span className="hidden sm:inline text-[#2C2824]">홈페이지 제작 시 </span>
-                <span className="inline">
-                  <span className="text-[#2C2824] sm:text-accent">자주 묻는 </span>
-                  <span className="text-accent">질문</span>
-                </span>
-              </motion.h2>
-              <motion.p
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.15, duration: 0.8 }}
-                className="text-[14px] sm:text-[15px] text-gray-600 font-sans font-normal leading-relaxed pt-0.5 text-center mx-auto break-keep"
-              >
-                <span>숙소 대표님들께서 제작부터 오픈 후 운영까지 </span>
-                <span className="block sm:inline">가장 많이 궁금해하시는 내용을 모았습니다.</span>
-              </motion.p>
-            </div>
-
-            {/* Individual Rounded Rectangular FAQ Cards */}
-            <div className="flex flex-col gap-3.5 text-left">
-              {faqItems.map((item, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <motion.div
-                    key={item.question}
-                    initial={{ opacity: 0, y: 12 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: idx * 0.05, duration: 0.5 }}
-                    className={`rounded-2xl border transition-all duration-200 overflow-hidden ${
-                      isOpen
-                        ? "bg-white border-accent/45 shadow-sm"
-                        : "bg-white hover:bg-[#FAF8F5] border-accent/20 hover:border-accent/40 shadow-xs"
-                    }`}
-                  >
-                    <button
-                      type="button"
-                      onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
-                      aria-expanded={isOpen}
-                      className="w-full flex items-center justify-between gap-4 px-5 py-4 sm:px-6 sm:py-5 text-left cursor-pointer group"
-                    >
-                      <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
-                        <span className="text-[13px] sm:text-[14px] font-semibold text-accent flex-shrink-0 leading-snug">
-                          Q{idx + 1}.
-                        </span>
-                        <span
-                          className={`text-[13px] sm:text-[14px] font-medium leading-snug transition-colors break-keep ${
-                            isOpen ? "text-[#2C2824]" : "text-ink group-hover:text-[#2C2824]"
-                          }`}
-                        >
-                          {item.question}
-                        </span>
-                      </div>
-                      <div
-                        className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 transition-all duration-200 border ${
-                          isOpen
-                            ? "bg-accent text-white border-accent"
-                            : "bg-[#FAF8F5] text-accent-dark border-accent/20 group-hover:bg-accent group-hover:text-white group-hover:border-accent"
-                        }`}
-                      >
-                        <ChevronDown
-                          size={16}
-                          className={`transition-transform duration-200 ${isOpen ? "rotate-180" : ""}`}
-                        />
-                      </div>
-                    </button>
-
-                    <AnimatePresence initial={false}>
-                      {isOpen && (
-                        <motion.div
-                          initial={{ height: 0, opacity: 0 }}
-                          animate={{ height: "auto", opacity: 1 }}
-                          exit={{ height: 0, opacity: 0 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="px-5 pb-5 sm:px-6 sm:pb-5 pt-3.5 border-t border-accent/15 text-[13px] sm:text-[14px] text-gray-600 font-normal leading-relaxed break-keep whitespace-pre-line">
-                            {item.answer}
-                          </div>
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            {/* Subtle divider between FAQ cards and 3 contact cards */}
-            <div className="mt-10 sm:mt-12 mb-8 sm:mb-10 flex items-center justify-center gap-3">
+        <div>
+            {/* Subtle divider between form card and 3 contact cards */}
+            <div className="mb-8 sm:mb-10 flex items-center justify-center gap-3">
               <span className="h-px flex-1 bg-accent/20" />
               <span className="w-1.5 h-1.5 rounded-full bg-accent/45 flex-shrink-0" />
               <span className="h-px flex-1 bg-accent/20" />
             </div>
 
-            {/* 3 Small Contact Cards below FAQ */}
+            {/* 3 Small Contact Cards below form */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1134,10 +1141,10 @@ ${trimmedRequest || "미입력"}
                 </div>
               </a>
             </motion.div>
-          </div>
         </div>
+        </div>
+      </section>
 
-      </div>
 
       {/* Privacy Policy Modal */}
       <AnimatePresence>
@@ -1266,6 +1273,6 @@ ${trimmedRequest || "미입력"}
           </div>
         )}
       </AnimatePresence>
-    </section>
+    </>
   );
 }

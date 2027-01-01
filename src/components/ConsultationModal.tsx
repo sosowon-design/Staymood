@@ -138,9 +138,14 @@ export default function ConsultationModal({
             </button>
 
             {/* Operating Hours */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-accent/5 text-[11.5px] text-gray-600">
-              <Clock size={13} className="text-accent flex-shrink-0" />
-              <span>평일 10:00 ~ 19:00 (주말·공휴일 휴무)</span>
+            <div className="px-2.5 py-1.5 rounded-lg bg-accent/5 text-[11.5px] text-gray-600 space-y-1">
+              <div className="flex items-center gap-1.5">
+                <Clock size={13} className="text-accent flex-shrink-0" />
+                <span>평일 10:00 ~ 19:00 (주말·공휴일 휴무)</span>
+              </div>
+              <p className="text-[11px] text-gray-500 pl-[19px] leading-snug break-keep">
+                휴일 문의는 평일에 순차 답변드립니다.
+              </p>
             </div>
           </div>
 
