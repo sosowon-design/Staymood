@@ -274,9 +274,6 @@ export default function App() {
                       repeatType: "reverse",
                       ease: "easeInOut",
                     }}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = sosowonImage;
-                    }}
                   />
                 </div>
 

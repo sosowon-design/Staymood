@@ -66,7 +66,7 @@ const faqItems: { question: string; answer: React.ReactNode }[] = [
     answer: (
       <>
         <span className="block">
-          • 제작 절차: 무료 진단 및 상담 접수 → 맞춤 견적 안내 → 계약 및 선금 결제 → 디자인 시안 제작 및 피드백 → 최종 검수·잔금 결제 → 도메인 연결·사이트 오픈 순으로 진행됩니다.
+          • 제작 절차: 상담 접수 → 맞춤 견적 안내 → 계약 및 선금 결제 → 디자인 시안 제작 및 피드백 → 최종 검수·잔금 결제 → 도메인 연결·사이트 오픈 순으로 진행됩니다.
         </span>
         <span className="block mt-4">
           • 결제 수단: 계좌이체 방식이며, 세금계산서 및 현금영수증(사업자 지출증빙용·개인 소득공제용) 발행이 가능합니다.
@@ -357,8 +357,8 @@ ${trimmedRequest || "미입력"}
             transition={{ delay: 0.1, duration: 0.7 }}
             className="font-sans font-semibold text-[24px] sm:text-[30px] md:max-lg:text-[28px] leading-snug text-ink break-keep"
           >
-            <span className="text-[#2C2824]">프로젝트 <span className="hidden sm:inline">문의 및 </span></span>
-            <span className="inline text-accent">무료 진단 신청</span>
+            <span className="text-[#2C2824]">제작 문의 및 </span>
+            <span className="inline text-accent">무료 맞춤 견적</span>
           </motion.h2>
 
           <motion.p
@@ -368,8 +368,7 @@ ${trimmedRequest || "미입력"}
             transition={{ delay: 0.15, duration: 0.7 }}
             className="text-[14px] sm:text-[15px] text-gray-600 font-sans max-w-2xl mx-auto leading-relaxed pt-1 break-keep"
           >
-            <span>스테이무드는 한 숙소만을 위한 1:1 전담 설계로 </span>
-            <span className="block sm:inline">공간 고유의 분위기를 깊이 있게 담아냅니다.</span>
+            숙소 상황에 맞는 1:1 맞춤 구성과 견적을 안내해 드립니다.
           </motion.p>
         </div>
 
@@ -383,7 +382,7 @@ ${trimmedRequest || "미입력"}
                 <FileText size={17} />
               </div>
               <h3 className="text-[19px] sm:text-[22px] font-sans font-medium text-[#2C2824] tracking-tight">
-                프로젝트 상담 신청폼
+                맞춤 견적 신청폼
               </h3>
             </div>
             
@@ -890,11 +889,26 @@ ${trimmedRequest || "미입력"}
                       <span>전송 중...</span>
                     ) : (
                       <>
-                        <span>무료 진단 및 맞춤 견적서 받기</span>
+                        <span>맞춤 견적서 받기</span>
                         <Send size={14} className="transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-0.5" />
                       </>
                     )}
                   </motion.button>
+
+                  <div className="pt-1.5 text-center">
+                    <a
+                      href="https://staymood-diagnosis.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex flex-wrap items-center justify-center gap-1.5 text-[12.5px] sm:text-[13px] text-gray-500 hover:text-accent transition-colors font-normal break-keep group"
+                    >
+                      <span>아직 제작이 고민되시나요?</span>
+                      <span className="font-medium text-accent underline underline-offset-4 decoration-accent/40 group-hover:decoration-accent inline-flex items-center gap-1 whitespace-nowrap">
+                        <span>1분 자가진단 해보기</span>
+                        <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </span>
+                    </a>
+                  </div>
                 </div>
               </form>
           </motion.div>

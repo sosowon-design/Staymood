@@ -121,7 +121,7 @@ export default function Hero() {
                 onClick={scrollToContact}
                 className="w-full sm:w-auto px-7 py-3 bg-accent text-white rounded-full text-[13.5px] font-semibold shadow-md flex items-center justify-center gap-2 hover:bg-accent-dark transition-all cursor-pointer group"
               >
-                <span>무료 맞춤 진단받기</span>
+                <span>무료 맞춤 견적 받기</span>
                 <ArrowRight size={14} className="transition-transform duration-200 group-hover:translate-x-1" />
               </motion.button>
             </motion.div>

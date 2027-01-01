@@ -4,7 +4,6 @@ import seorimyeongaImage from "../assets/images/brand_philosophy_staymood_178638
 import sosowonImage from "../assets/images/regenerated_image_1792044901311.jpg";
 import yunseulImage from "../assets/images/regenerated_image_1792245625113.avif";
 import atelzerozImage from "../assets/images/staymood_atelier_interior_1786651370823.jpg";
-import stayonulImage from "../assets/images/staymood_philosophy_bg_1786458408069.jpg";
 
 interface Project {
   id: number;
@@ -138,9 +137,6 @@ export default function Portfolio({ onViewAll }: PortfolioProps) {
                       repeat: Infinity,
                       repeatType: "reverse",
                       ease: "easeInOut",
-                    }}
-                    onError={(e) => {
-                      (e.currentTarget as HTMLImageElement).src = sosowonImage;
                     }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-black/10 opacity-60 group-hover:opacity-40 transition-opacity duration-300" />

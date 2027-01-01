@@ -152,7 +152,7 @@ export default function ConsultationModal({
             }}
             className="w-full mt-1 py-2.5 px-3 rounded-xl bg-accent hover:bg-accent-dark text-white font-medium text-[12.5px] transition-all shadow-sm hover:shadow-md flex items-center justify-center gap-1.5 cursor-pointer group transform hover:-translate-y-0.5 active:translate-y-0"
           >
-            <span>무료 진단 및 견적 신청</span>
+            <span>무료 맞춤 견적 신청</span>
             <ArrowRight size={13} />
           </button>
         </motion.div>
